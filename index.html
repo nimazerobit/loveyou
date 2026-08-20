@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Love You</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page" id="intro">
+      <div class="content">
+        <h1 class="title">نام شخص مورد نظر رو وارد کن</h1>
+        <input
+          class="glass"
+          id="loveName"
+          placeholder="نام را وارد کنید..."
+          autocomplete="off"
+        /><br />
+        <button class="btn" id="loveButton">بزن بریم</button>
+      </div>
+    </div>
+    <div class="page" id="sharedStart">
+      <button
+        class="play-button"
+        id="sharedPlayButton"
+        type="button"
+        aria-label="Play"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 6 9 6-9 6V6Z" />
+        </svg>
+      </button>
+    </div>
+    <div class="page" id="lovePage"></div>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
