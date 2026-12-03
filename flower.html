@@ -24,74 +24,10 @@
       canvas.dragging {
         cursor: grabbing;
       }
-      .credits {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: max(14px, env(safe-area-inset-bottom));
-        z-index: 5;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 14px;
-        flex-wrap: wrap;
-        padding: 10px 14px;
-        font:
-          12px/1.4 system-ui,
-          -apple-system,
-          Segoe UI,
-          sans-serif;
-        color: rgba(255, 255, 255, 0.72);
-        text-align: center;
-        pointer-events: none;
-      }
-      .credits a {
-        color: #ffd5e2;
-        text-decoration: none;
-        font-weight: 600;
-        pointer-events: auto;
-        text-shadow:
-          0 1px 8px #000,
-          0 0 12px rgba(255, 120, 170, 0.35);
-      }
-      .credits a:focus-visible {
-        outline: 2px solid #ffd5e2;
-        outline-offset: 4px;
-        border-radius: 4px;
-      }
-      .credits .sep {
-        color: rgba(255, 255, 255, 0.38);
-      }
     </style>
   </head>
   <body>
-    <script>
-      fetch("/view.php", { method: "POST" });
-    </script>
-
     <canvas id="gl"></canvas>
-
-    <div class="credits" aria-label="Creator and promotion links">
-      <span
-        >Creator:
-        <a
-          href="https://www.instagram.com/art.diaryy._/"
-          target="_blank"
-          rel="noopener noreferrer"
-          >@art.diaryy._</a
-        ></span
-      >
-      <span class="sep">•</span>
-      <span
-        >Promotion:
-        <a
-          href="https://www.instagram.com/qsmmpanel/"
-          target="_blank"
-          rel="noopener noreferrer"
-          >@qsmmpanel</a
-        ></span
-      >
-    </div>
 
     <script>
       const TAU = Math.PI * 2;
@@ -727,8 +663,10 @@ void main(){
       gl.useProgram(prog);
 
       const loc = {};
-      for (const n of ["aPos", "aCol", "aVec", "aSF"])
+      for (const n of ["aPos", "aCol", "aVec", "aSF"]) {
         loc[n] = gl.getAttribLocation(prog, n);
+        gl.enableVertexAttribArray(loc[n]);
+      }
       const U = {};
       for (const n of [
         "uR",
@@ -760,13 +698,9 @@ void main(){
       function bind(o) {
         gl.bindBuffer(gl.ARRAY_BUFFER, o.b);
         const S = 44;
-        gl.enableVertexAttribArray(loc.aPos);
         gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, S, 0);
-        gl.enableVertexAttribArray(loc.aCol);
         gl.vertexAttribPointer(loc.aCol, 3, gl.FLOAT, false, S, 12);
-        gl.enableVertexAttribArray(loc.aVec);
         gl.vertexAttribPointer(loc.aVec, 3, gl.FLOAT, false, S, 24);
-        gl.enableVertexAttribArray(loc.aSF);
         gl.vertexAttribPointer(loc.aSF, 2, gl.FLOAT, false, S, 36);
       }
 
@@ -862,7 +796,6 @@ void main(){
         gl.uniform1f(U.uHair, 1.0 + 0.45 * Math.sin(t * 0.55));
 
         gl.disable(gl.BLEND);
-        gl.depthMask(true);
         gl.uniform1f(U.uAlpha, 1);
         gl.uniform1f(U.uBias, 0);
         gl.uniform1i(U.uTitle, 1);
