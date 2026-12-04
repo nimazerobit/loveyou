@@ -39,11 +39,11 @@ jobs:
 
       - name: Assemble all pages
         run: |
-          mkdir -p _site/tree
+          mkdir -p _site/pages/tree
           cp pages/index.html _site/index.html
-          cp -R pages/love _site/love
-          cp -R pages/flower _site/flower
-          cp -R pages/tree/dist/. _site/tree/
+          cp -R pages/love _site/pages/love
+          cp -R pages/flower _site/pages/flower
+          cp -R pages/tree/dist/. _site/pages/tree/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
