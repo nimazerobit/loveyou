@@ -1,0 +1,55 @@
+name: Deploy pages to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: pages/tree/package-lock.json
+
+      - name: Install and build the tree page
+        working-directory: pages/tree
+        run: |
+          npm ci
+          npm run build
+
+      - name: Assemble all pages
+        run: |
+          mkdir -p _site/tree
+          cp pages/index.html _site/index.html
+          cp -R pages/love _site/love
+          cp -R pages/flower _site/flower
+          cp -R pages/tree/dist/. _site/tree/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

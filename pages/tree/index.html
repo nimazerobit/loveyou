@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080d0c" />
+    <title>Hannah · Evergreen</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="scene" aria-label="Animated winter scene"></main>
+    <section class="music-dock" aria-label="Christmas music player">
+      <button id="music-toggle" class="music-toggle" type="button" aria-label="Play music">
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5.5v13l11-6.5z" />
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M7 5.5h3.5v13H7zm6.5 0H17v13h-3.5z" />
+        </svg>
+      </button>
+      <div class="track">
+        <span class="track-title">Jingle Bells</span>
+        <span class="track-credit">
+          <a href="https://commons.wikimedia.org/wiki/File:Jingle_Bells_(ISRC_USUAN1100187).mp3" target="_blank" rel="noopener">Kevin MacLeod</a>
+          <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener" aria-label="Creative Commons Attribution 3.0 license">CC BY</a>
+        </span>
+      </div>
+      <label class="volume">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3zm12-1a6 6 0 0 1 0 8m2.5-10.5a9 9 0 0 1 0 13" />
+        </svg>
+        <input id="music-volume" type="range" min="0" max="100" value="50" aria-label="Music volume" aria-valuetext="50 percent" />
+      </label>
+      <audio id="music" src="/christmas.mp3" preload="none" loop></audio>
+      <p class="music-error" id="music-error" role="status" hidden></p>
+    </section>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

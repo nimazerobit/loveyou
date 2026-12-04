@@ -1,0 +1,65 @@
+:root {
+  color-scheme: dark;
+  background: #080d0c;
+}
+
+body { margin: 0; }
+
+#scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  background: radial-gradient(ellipse at center, #13241c, #080d0c 74%);
+}
+
+#scene.is-dragging { cursor: grabbing; }
+#scene canvas { display: block; width: 100%; height: 100%; }
+
+.music-dock {
+  position: fixed;
+  z-index: 1;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(340px, calc(100% - 24px));
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(70px, 30%);
+  align-items: center;
+  gap: clamp(7px, 2.4vw, 14px);
+  padding: 8px 12px 8px 8px;
+  border: 1px solid #485447;
+  border-radius: 999px;
+  background: #111a16;
+  box-shadow: 0 9px 26px #0006;
+  color: #e8ebde;
+  font: 14px/1.2 system-ui, sans-serif;
+}
+
+.music-toggle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #d3b577;
+  color: #152019;
+  cursor: pointer;
+}
+
+.music-toggle:hover { background: #e6c88d; }
+.music-toggle svg { width: 20px; height: 20px; }
+.music-toggle .icon-pause, .music-toggle.is-playing .icon-play { display: none; }
+.music-toggle.is-playing .icon-pause { display: block; }
+.music-dock :focus-visible { outline: 2px solid #e6c88d; outline-offset: 3px; }
+.track { display: grid; gap: 3px; }
+.track-title { font-weight: 650; }
+.track-credit { display: flex; flex-wrap: wrap; gap: 3px 6px; font-size: 11px; color: #aab9ad; }
+.track-credit a { color: inherit; text-decoration-color: #687a69; text-underline-offset: 2px; }
+.volume { display: flex; align-items: center; gap: 5px; }
+.volume svg { width: 15px; flex: 0 0 15px; color: #aab9ad; }
+.volume input { width: 100%; min-width: 0; height: 30px; margin: 0; accent-color: #d3b577; cursor: pointer; }
+.music-error { position: absolute; bottom: calc(100% + 8px); margin: 0; width: 100%; text-align: center; color: #e8ebde; }

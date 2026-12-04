@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101510" />
+    <title>Little Pages</title>
+    <style>
+      :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #101510; color: #f3f5ef; }
+      body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 2rem; box-sizing: border-box; }
+      main { width: min(100%, 38rem); }
+      h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); margin: 0 0 .75rem; letter-spacing: -.05em; }
+      p { color: #bdc8bc; line-height: 1.6; margin-bottom: 2rem; }
+      nav { display: grid; gap: .8rem; }
+      a { color: inherit; text-decoration: none; padding: 1.1rem 1.25rem; border: 1px solid #536353; border-radius: 1rem; background: #1a241b; }
+      a:hover, a:focus-visible { background: #263528; border-color: #9bbc91; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Little Pages</h1>
+      <p>Choose a page to visit.</p>
+      <nav aria-label="Pages">
+        <a href="./love/">Love You</a>
+        <a href="./flower/">3D Flower</a>
+        <a href="./tree/">Evergreen</a>
+      </nav>
+    </main>
+  </body>
+</html>
